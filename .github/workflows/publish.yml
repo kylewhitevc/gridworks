@@ -1,0 +1,20 @@
+name: Publish compare table
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsS -X POST https://temp.sh/rsDbX/index.html -o index.html
+          curl -fsS -X POST https://temp.sh/uBSfc/styles.css -o styles.css
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html styles.css
+          git commit -m "Add design comparison table" || exit 0
+          git push
