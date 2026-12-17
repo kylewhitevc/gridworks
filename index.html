@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
   <link rel="stylesheet" href="config.css?v=5" />
 </head>
 <body>
@@ -28,6 +28,7 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="#houses">Designs</a>
+      <a href="#compare">Compare</a>
       <a href="#configure">Build Yours</a>
       <a href="#build">Craft</a>
       <a href="#smart">Power</a>
@@ -224,6 +225,111 @@
             </div>
           </a>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARE ============ -->
+    <section class="section compare-section" id="compare" aria-labelledby="compare-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Compare</p>
+            <h2 id="compare-title">All eight designs, side by side.</h2>
+          </div>
+          <p class="lede">Price, size, beds, and build time at a glance. Open any design name for the full specification.</p>
+        </div>
+
+        <div class="ctable-wrap reveal">
+          <table class="ctable">
+            <caption class="sr-only">Comparison of the eight GRIDWORKS designs</caption>
+            <thead>
+              <tr>
+                <th scope="col">Design</th>
+                <th scope="col">Price</th>
+                <th scope="col">Size</th>
+                <th scope="col">Beds</th>
+                <th scope="col">Baths</th>
+                <th scope="col">Site days</th>
+                <th scope="col">Permit to keys</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a class="ctable__name" href="#ridge">Ridge 1850</a><span class="ctable__place">Mountain</span></th>
+                <td class="ctable__price">$391,000</td>
+                <td class="ctable__num">1,850 sq ft</td>
+                <td>3</td>
+                <td>2.5</td>
+                <td>6</td>
+                <td>9 weeks</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="ctable__name" href="#river">River 1500</a><span class="ctable__place">Lake and river</span></th>
+                <td class="ctable__price">$322,000</td>
+                <td class="ctable__num">1,500 sq ft</td>
+                <td>2</td>
+                <td>2</td>
+                <td>5</td>
+                <td>7 weeks</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="ctable__name" href="#tide">Tide 1350</a><span class="ctable__place">Ocean</span></th>
+                <td class="ctable__price">$305,000</td>
+                <td class="ctable__num">1,350 sq ft</td>
+                <td>2</td>
+                <td>2</td>
+                <td>4</td>
+                <td>6 weeks</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="ctable__name" href="#usonian">Usonian 5000</a><span class="ctable__place">Town edge</span></th>
+                <td class="ctable__price">$795,000</td>
+                <td class="ctable__num">5,000 sq ft</td>
+                <td>4</td>
+                <td>3.5</td>
+                <td>8</td>
+                <td>16 weeks</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="ctable__name" href="#mesa">Mesa 1650</a><span class="ctable__place">Desert</span></th>
+                <td class="ctable__price">$330,000</td>
+                <td class="ctable__num">1,650 sq ft</td>
+                <td>3</td>
+                <td>2</td>
+                <td>5</td>
+                <td>8 weeks</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="ctable__name" href="#grove">Grove 1400</a><span class="ctable__place">Woods</span></th>
+                <td class="ctable__price">$295,000</td>
+                <td class="ctable__num">1,400 sq ft</td>
+                <td>2</td>
+                <td>2</td>
+                <td>4</td>
+                <td>6 weeks</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="ctable__name" href="#orchard">Orchard 2200</a><span class="ctable__place">Farm</span></th>
+                <td class="ctable__price">$420,000</td>
+                <td class="ctable__num">2,200 sq ft</td>
+                <td>3</td>
+                <td>2.5</td>
+                <td>6</td>
+                <td>10 weeks</td>
+              </tr>
+              <tr>
+                <th scope="row"><a class="ctable__name" href="#loft">Loft 1900</a><span class="ctable__place">City</span></th>
+                <td class="ctable__price">$365,000</td>
+                <td class="ctable__num">1,900 sq ft</td>
+                <td>3</td>
+                <td>2.5</td>
+                <td>5</td>
+                <td>9 weeks</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ctable__note">All prices, site days, and schedules are design targets, not quotes. Prices are all-in and do not include land. At 50 or more houses a year.</p>
       </div>
     </section>
 
