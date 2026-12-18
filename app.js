@@ -149,6 +149,8 @@
     { id: "guest", name: "Guest suite", sqft: 280, beds: 1, baths: 1, desc: "Bedroom, closet, and its own bath." },
     { id: "primary2", name: "Second primary suite", sqft: 320, beds: 1, baths: 1, desc: "A larger suite with a walk-in closet and full bath." },
     { id: "bunk", name: "Bunk room", sqft: 220, beds: 1, baths: 0, desc: "A big shared bedroom for family and guests." },
+    { id: "bedroom", name: "Extra bedroom", sqft: 180, beds: 1, baths: 0, desc: "A quiet bedroom with a closet and a full-height window." },
+    { id: "dining", name: "Dining room", sqft: 200, beds: 0, baths: 0, desc: "A separate room for a long table, open to the kitchen." },
     { id: "gym", name: "Gym and sauna", sqft: 220, beds: 0, baths: 0, desc: "A training room with a built-in sauna." },
     { id: "studio", name: "Studio or workshop", sqft: 320, beds: 0, baths: 0, desc: "A large flexible room with a separate outside door." },
     { id: "library", name: "Library or reading room", sqft: 160, beds: 0, baths: 0, desc: "Built-in shelves and a quiet seat by the glass." },
@@ -167,6 +169,8 @@
     { id: "garage", name: "2-car garage", price: 46000, desc: "Matched to the house cladding, with room for two cars and gear." },
     { id: "generator", name: "Whole-home backup generator", price: 19000, desc: "A second backup source beside the battery." },
     { id: "outdoor", name: "Outdoor kitchen and fire terrace", price: 24000, desc: "Cook, dine, and sit outside on a hard terrace." },
+    { id: "porch", name: "Screened porch", price: 19000, desc: "A roofed porch with fine mesh screens and a wide door to the house." },
+    { id: "roofdeck", name: "Roof deck", price: 32000, desc: "A flat deck on the roof with a stair, a rail, and a shade sail." },
     { id: "glass", name: "Electrochromic glass", price: 16000, desc: "Glass that tints on demand to cut glare and heat." },
     { id: "security", name: "Security and camera package", price: 9500, desc: "Cameras, door sensors, and a local recorder." },
     { id: "ev", name: "EV charger and prewire", price: 4500, desc: "A 48 amp charger in the garage or carport." }
@@ -174,7 +178,13 @@
 
   var BAY_SQFT = 400;
 
-  var state = { design: "ridge", picked: {}, bay: 0, second: false, land: false };
+  var FINISHES = [
+    { id: "signature", name: "Signature" },
+    { id: "oak", name: "Warm oak" },
+    { id: "timber", name: "Dark timber" }
+  ];
+
+  var state = { design: "ridge", picked: {}, bay: 0, second: false, land: false, finish: "signature" };
 
   function round500(n) { return Math.round(n / 500) * 500; }
   function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
@@ -189,6 +199,87 @@
     for (var i = 0; i < FUNCTIONS.length; i++) if (FUNCTIONS[i].id === id) return FUNCTIONS[i];
     for (var j = 0; j < ADDONS.length; j++) if (ADDONS[j].id === id) return ADDONS[j];
     return null;
+  }
+
+  function findFinish(id) {
+    for (var i = 0; i < FINISHES.length; i++) if (FINISHES[i].id === id) return FINISHES[i];
+    return FINISHES[0];
+  }
+
+  /* ---------- Plan memory: URL query and local storage ---------- */
+
+  var STORE_KEY = "gridworks-plan-v1";
+  var query = window.location.search || "";
+
+  function applyPicked(ids) {
+    state.picked = {};
+    (ids || []).forEach(function (id) { if (findItem(id)) state.picked[id] = true; });
+  }
+
+  function clampBay(n) {
+    n = parseInt(n, 10);
+    if (isNaN(n)) return 0;
+    return Math.max(0, Math.min(6, n));
+  }
+
+  function loadState() {
+    if (query.length > 1) {
+      var p = new URLSearchParams(query);
+      if (HOMES[p.get("d")]) state.design = p.get("d");
+      state.finish = findFinish(p.get("finish")).id;
+      applyPicked((p.get("p") || "").split(","));
+      state.bay = clampBay(p.get("bay"));
+      state.second = p.get("second") === "1";
+      state.land = p.get("land") === "1";
+      storeState();
+      return;
+    }
+    var raw = null;
+    try { raw = JSON.parse(window.localStorage.getItem(STORE_KEY) || "null"); } catch (err) { raw = null; }
+    if (!raw || typeof raw !== "object") return;
+    if (HOMES[raw.design]) state.design = raw.design;
+    state.finish = findFinish(raw.finish).id;
+    var rawPicked = raw.picked;
+    if (!Array.isArray(rawPicked)) {
+      rawPicked = rawPicked && typeof rawPicked === "object"
+        ? Object.keys(rawPicked).filter(function (id) { return rawPicked[id]; })
+        : [];
+    }
+    applyPicked(rawPicked);
+    state.bay = clampBay(raw.bay);
+    state.second = !!raw.second;
+    state.land = !!raw.land;
+  }
+
+  function planQuery() {
+    var parts = ["d=" + state.design];
+    var picked = Object.keys(state.picked).filter(function (id) { return state.picked[id]; });
+    if (picked.length) parts.push("p=" + picked.join(","));
+    if (state.bay) parts.push("bay=" + state.bay);
+    if (state.second) parts.push("second=1");
+    if (state.land) parts.push("land=1");
+    if (state.finish && state.finish !== "signature") parts.push("finish=" + state.finish);
+    return parts.join("&");
+  }
+
+  function baseUrl() {
+    return window.location.href.split("?")[0].split("#")[0];
+  }
+
+  function storeState() {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        design: state.design, picked: state.picked, bay: state.bay,
+        second: state.second, land: state.land, finish: state.finish
+      }));
+    } catch (err) {}
+  }
+
+  function save() {
+    storeState();
+    try {
+      window.history.replaceState(null, "", baseUrl() + "?" + planQuery() + window.location.hash);
+    } catch (err) {}
   }
 
   function metaText(home, item) {
@@ -258,6 +349,7 @@
     var beds = h.beds;
     var baths = h.baths;
     var lines = [{ name: h.name + " base house", price: h.price }];
+    lines.push({ name: "Finish package: " + findFinish(state.finish).name, price: null });
 
     Object.keys(state.picked).forEach(function (id) {
       if (!state.picked[id]) return;
@@ -329,10 +421,15 @@
     if (bayPrice) bayPrice.textContent = signed(state.bay * round500(r.home.rate * BAY_SQFT));
     if (secondPrice) secondPrice.textContent = signed(state.second ? round500(r.home.price * 0.88) : 0);
 
-    // Keep the design radio in sync
+    // Keep the design and finish radios in sync
     Array.prototype.forEach.call(document.querySelectorAll('input[name="design"]'), function (radio) {
       radio.checked = radio.value === state.design;
     });
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="finish"]'), function (radio) {
+      radio.checked = radio.value === state.finish;
+    });
+    var landBox = document.getElementById("land-match");
+    if (landBox) landBox.checked = state.land;
   }
 
   cfg.addEventListener("change", function (e) {
@@ -341,21 +438,31 @@
       state.design = t.value;
       renderOptions();
       update();
+      save();
+      return;
+    }
+    if (t.name === "finish") {
+      state.finish = findFinish(t.value).id;
+      update();
+      save();
       return;
     }
     if (t.id === "second-home") {
       state.second = t.checked;
       update();
+      save();
       return;
     }
     if (t.id === "land-match") {
       state.land = t.checked;
       update();
+      save();
       return;
     }
     if (t.getAttribute("data-kind")) {
       state.picked[t.getAttribute("data-id")] = t.checked;
       update();
+      save();
     }
   });
 
@@ -363,9 +470,63 @@
     var btn = e.target.closest ? e.target.closest("[data-step]") : null;
     if (!btn) return;
     var step = parseInt(btn.getAttribute("data-step"), 10);
-    state.bay = Math.max(0, Math.min(6, state.bay + step));
+    state.bay = clampBay(state.bay + step);
     renderScale();
     update();
+    save();
+  });
+
+  var shareNote = document.getElementById("share-note");
+  var shareTimer = null;
+
+  function showShareNote(msg) {
+    if (!shareNote) return;
+    shareNote.textContent = msg;
+    if (shareTimer) clearTimeout(shareTimer);
+    shareTimer = setTimeout(function () { shareNote.textContent = ""; }, 6000);
+  }
+
+  function copyPlanLink() {
+    var link = baseUrl() + "?" + planQuery() + "#configure";
+
+    function done(ok) {
+      showShareNote(ok ? "Link copied. Open it to see this plan." : "Could not copy the link. Copy it from the address bar.");
+    }
+
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = link;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  var shareBtn = document.getElementById("share-plan");
+  if (shareBtn) shareBtn.addEventListener("click", copyPlanLink);
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-build]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-build");
+      if (!HOMES[id]) return;
+      state.design = id;
+      renderOptions();
+      update();
+      save();
+      cfg.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
 
   document.getElementById("reset-plan").addEventListener("click", function () {
@@ -374,10 +535,14 @@
     state.bay = 0;
     state.second = false;
     state.land = false;
+    state.finish = "signature";
     var landBox = document.getElementById("land-match");
     if (landBox) landBox.checked = false;
     renderOptions();
     update();
+    if (shareNote) shareNote.textContent = "";
+    try { window.localStorage.removeItem(STORE_KEY); } catch (err) {}
+    try { window.history.replaceState(null, "", baseUrl()); } catch (err) {}
   });
 
   function printPlan() {
@@ -393,7 +558,7 @@
       "table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:14px}td,th{padding:8px 0;border-bottom:1px solid #d6cfc1;text-align:left}" +
       ".total td{font-weight:600;font-size:18px;border-bottom:0}.meta{font-family:system-ui,sans-serif;font-size:13px;color:#6b665d}" +
       ".fine{font-family:system-ui,sans-serif;font-size:11px;color:#6b665d;margin-top:28px;line-height:1.5}</style></head><body>" +
-      "<h1>GRIDWORKS</h1><p class='meta'>Your house plan / working name / " + new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) + "</p>" +
+      "<h1>GRIDWORKS</h1><p class='meta'>Your house plan / concept plan / " + new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) + "</p>" +
       "<h2>Design</h2><p><strong>" + r.home.name + "</strong>, " + r.home.env + "<br />" +
       r.sqft.toLocaleString("en-US") + " sq ft / " + r.beds + " beds / " + r.baths + " baths<br />" +
       "Target schedule: " + r.days + " site days, " + r.weeks + " weeks from permit to keys<br />" +
@@ -401,7 +566,7 @@
       "<h2>Your choices</h2><table>" + rows +
       "<tr class='total'><td>All-in target, land not included</td><td style='text-align:right'>" + money(r.total) + "</td></tr></table>" +
       "<p class='meta'>" + money(r.rate) + " per sq ft, all-in target.</p>" +
-      "<p class='fine'>All prices and schedules are planning targets at 50 or more houses a year. A pilot unit costs more. This is not a quote or a contract. Final pricing follows a free site scan and a written scope. GRIDWORKS is a working name.</p>" +
+      "<p class='fine'>All prices and schedules are planning targets at 50 or more houses a year. A pilot unit costs more. This is not a quote or a contract. Final pricing follows a free site scan and a written scope. Images are concept renders.</p>" +
       "</body></html>";
     var w = window.open("", "_blank");
     if (!w) { window.print(); return; }
@@ -414,6 +579,7 @@
 
   document.getElementById("print-plan").addEventListener("click", printPlan);
 
+  loadState();
   renderOptions();
   update();
 })();

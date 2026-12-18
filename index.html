@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
-  <link rel="stylesheet" href="config.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="config.css?v=6" />
 </head>
 <body>
 
@@ -341,7 +341,7 @@
             <p class="eyebrow">Build yours</p>
             <h2 id="configure-title">Start small. Or make it a compound.</h2>
           </div>
-          <p class="lede">Pick a base design. Then add rooms, functions, extra modules, a guest house, or a second home on the same lot. The estimate updates as you go. Every price is an all-in target at scale, land not included.</p>
+          <p class="lede">Pick a base design. Then add rooms, functions, extra modules, a guest house, or a second home on the same lot. Pick a finish package. The estimate updates as you go, and your plan stays in this browser for your next visit. Every price is an all-in target at scale, land not included.</p>
         </div>
 
         <div class="config__layout reveal">
@@ -439,19 +439,47 @@
             </fieldset>
 
             <fieldset class="cfg-step">
-              <legend><span>03</span> Add power and outdoor options</legend>
+              <legend><span>03</span> Choose a finish package</legend>
+              <p class="cfg-hint">Every package uses the same materials and carries no extra cost. Pick a mood now. You can refine it with the design team after your site scan.</p>
+              <div class="opt-grid" id="finish-list">
+                <label class="opt">
+                  <input type="radio" name="finish" value="signature" checked />
+                  <span class="opt__body">
+                    <span class="opt__title"><span>Signature</span><span class="opt__price">Included</span></span>
+                    <span class="opt__meta">As shown in the renders: warm timber, stone, and black steel.</span>
+                  </span>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="finish" value="oak" />
+                  <span class="opt__body">
+                    <span class="opt__title"><span>Warm oak</span><span class="opt__price">Included</span></span>
+                    <span class="opt__meta">Pale oak floors and cabinets, soft white walls, and brass fittings.</span>
+                  </span>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="finish" value="timber" />
+                  <span class="opt__body">
+                    <span class="opt__title"><span>Dark timber</span><span class="opt__price">Included</span></span>
+                    <span class="opt__meta">Charred timber, deep stone, and dark steel frames, inside and out.</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="cfg-step">
+              <legend><span>04</span> Add power and outdoor options</legend>
               <p class="cfg-hint">Solar, a battery, and the home manager are already included. These add more.</p>
               <div class="opt-grid" id="addon-list"></div>
             </fieldset>
 
             <fieldset class="cfg-step">
-              <legend><span>04</span> Make the project larger</legend>
+              <legend><span>05</span> Make the project larger</legend>
               <p class="cfg-hint">Scale the house, add a guest house, or put a second home on the same lot. One site scan and one crew for both homes lowers the cost of unit two.</p>
               <div class="scale-list" id="project-list"></div>
             </fieldset>
 
             <fieldset class="cfg-step">
-              <legend><span>05</span> Land</legend>
+              <legend><span>06</span> Land</legend>
               <p class="cfg-hint">Own a lot? We scan it first and test the soil. No land yet? Our land partner finds a screened lot that fits your plan, and checks access, slope, and utilities before you commit.</p>
               <div class="scale-list">
                 <div class="scale">
@@ -492,8 +520,10 @@
 
               <div class="est__actions">
                 <button class="btn btn--solid est__print" type="button" id="print-plan">Print this plan</button>
+                <button class="btn est__share" type="button" id="share-plan">Copy plan link</button>
                 <button class="btn est__reset" type="button" id="reset-plan">Reset</button>
               </div>
+              <p class="est__share-note" id="share-note" aria-live="polite"></p>
               <p class="est__note">Target prices at 50 or more houses a year. A pilot unit costs more. Your final quote follows a free site scan.</p>
             </div>
           </aside>
@@ -517,6 +547,8 @@
           </div>
           <p class="design__insp">In the spirit of Peter Zumthor's stone rooms and John Lautner's sculpted concrete roofs.</p>
         </div>
+
+        <p class="design__cta reveal"><button class="btn btn--solid" type="button" data-build="ridge">Customize this design</button></p>
 
         <div class="gal reveal" data-gal data-name="Ridge 1850" role="region" aria-label="Ridge 1850 photos">
           <div class="gal__stage">
@@ -688,6 +720,8 @@
           </div>
           <p class="design__insp">In the spirit of Mies van der Rohe's steel and glass pavilions and Tadao Ando's quiet concrete.</p>
         </div>
+
+        <p class="design__cta reveal"><button class="btn btn--solid" type="button" data-build="river">Customize this design</button></p>
 
         <div class="gal reveal" data-gal data-name="River 1500" role="region" aria-label="River 1500 photos">
           <div class="gal__stage">
@@ -861,6 +895,8 @@
           <p class="design__insp">In the spirit of Richard Neutra's light steel houses and Kengo Kuma's timber screens.</p>
         </div>
 
+        <p class="design__cta reveal"><button class="btn btn--solid" type="button" data-build="tide">Customize this design</button></p>
+
         <div class="gal reveal" data-gal data-name="Tide 1350" role="region" aria-label="Tide 1350 photos">
           <div class="gal__stage">
             <img class="gal__main" src="tide.jpg" alt="Tide 1350, a coastal house lifted on a concrete base with timber screens and glass walls above a dune" loading="lazy" />
@@ -1032,6 +1068,8 @@
           <p class="design__insp">Grown from the Usonian idea: a low roof, warm brick and wood, and rooms that open to a private garden.</p>
         </div>
 
+        <p class="design__cta reveal"><button class="btn btn--solid" type="button" data-build="usonian">Customize this design</button></p>
+
         <div class="gal reveal" data-gal data-name="Usonian 5000" role="region" aria-label="Usonian 5000 photos">
           <div class="gal__stage">
             <img class="gal__main" src="usonian.jpg" alt="Usonian 5000, a long low brick and cedar house with a circular central courtyard and a wall of glass opening to a private garden at golden hour" loading="lazy" />
@@ -1199,6 +1237,8 @@
           </div>
           <p class="design__insp">In the spirit of desert courtyard houses and the thin shade roofs of the Southwest.</p>
         </div>
+
+        <p class="design__cta reveal"><button class="btn btn--solid" type="button" data-build="mesa">Customize this design</button></p>
 
         <div class="gal reveal" data-gal data-name="Mesa 1650" role="region" aria-label="Mesa 1650 photos">
           <div class="gal__stage">
@@ -1368,6 +1408,8 @@
           <p class="design__insp">In the spirit of dark timber cabins and light steel houses that sit quiet among trees.</p>
         </div>
 
+        <p class="design__cta reveal"><button class="btn btn--solid" type="button" data-build="grove">Customize this design</button></p>
+
         <div class="gal reveal" data-gal data-name="Grove 1400" role="region" aria-label="Grove 1400 photos">
           <div class="gal__stage">
             <img class="gal__main" src="grove.jpg" alt="Grove 1400, a dark timber house raised on slim piers among tall pines at blue hour with a warm screened porch" loading="lazy" />
@@ -1536,6 +1578,8 @@
           <p class="design__insp">In the spirit of working farmhouses and the barns of the Midwest.</p>
         </div>
 
+        <p class="design__cta reveal"><button class="btn btn--solid" type="button" data-build="orchard">Customize this design</button></p>
+
         <div class="gal reveal" data-gal data-name="Orchard 2200" role="region" aria-label="Orchard 2200 photos">
           <div class="gal__stage">
             <img class="gal__main" src="orchard.jpg" alt="Orchard 2200, a modern farmhouse with a long gabled metal roof, white board-and-batten walls, and a wraparound porch beside apple trees at golden hour" loading="lazy" />
@@ -1702,6 +1746,8 @@
           </div>
           <p class="design__insp">In the spirit of narrow row houses and light steel infill.</p>
         </div>
+
+        <p class="design__cta reveal"><button class="btn btn--solid" type="button" data-build="loft">Customize this design</button></p>
 
         <div class="gal reveal" data-gal data-name="Loft 1900" role="region" aria-label="Loft 1900 photos">
           <div class="gal__stage">
@@ -2004,7 +2050,7 @@
         </div>
 
         <p class="sources">
-          <b>Notes.</b> Prices, energy values, and climate ratings on this page are design targets from the pilot engineering model. They are not certified test results, appraisals, or quotes. Add-on prices and the live estimate are planning targets at 50 or more houses a year. A pilot unit costs more. Final pricing follows a free site scan and a written scope. Benchmark cost ranges come from public company pages checked in December 2026. All eight designs are original GRIDWORKS plans. Land match is a planning service with a land partner and does not include the price of land. GRIDWORKS is a working name and has not passed the naming gate.
+          <b>Notes.</b> Prices, energy values, and climate ratings on this page are design targets from the pilot engineering model. They are not certified test results, appraisals, or quotes. Add-on prices and the live estimate are planning targets at 50 or more houses a year. A pilot unit costs more. Final pricing follows a free site scan and a written scope. Benchmark cost ranges come from public company pages checked in December 2026. All eight designs are original GRIDWORKS plans. Land match is a planning service with a land partner and does not include the price of land. House, interior, and outdoor images are concept renders, not photos of built homes.
         </p>
       </div>
     </section>
@@ -2012,11 +2058,11 @@
 
   <footer class="site-foot">
     <div class="wrap">
-      <span><b>GRIDWORKS</b> / Working name / Concept site</span>
+      <span><b>GRIDWORKS</b> / Concept site</span>
       <span>Luxury houses built by machine. Eight places, one standard.</span>
     </div>
   </footer>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
