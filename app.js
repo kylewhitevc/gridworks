@@ -62,6 +62,47 @@
     sections.forEach(function (s) { spy.observe(s); });
   }
 
+  /* ---------- Photo galleries ---------- */
+
+  var gals = Array.prototype.slice.call(document.querySelectorAll("[data-gal]"));
+  gals.forEach(function (gal) {
+    var main = gal.querySelector(".gal__main");
+    var cap = gal.querySelector(".gal__cap");
+    var count = gal.querySelector(".gal__count");
+    var thumbs = Array.prototype.slice.call(gal.querySelectorAll(".gal__thumb"));
+    var prev = gal.querySelector(".gal__nav--prev");
+    var next = gal.querySelector(".gal__nav--next");
+    var name = gal.getAttribute("data-name") || "";
+    var index = 0;
+    if (!main || !thumbs.length) return;
+
+    function show(i) {
+      if (i < 0) i = thumbs.length - 1;
+      if (i >= thumbs.length) i = 0;
+      var t = thumbs[i];
+      index = i;
+      main.src = t.getAttribute("data-src");
+      main.alt = t.getAttribute("data-alt") || "";
+      if (cap) cap.textContent = (name ? name + " / " : "") + (t.getAttribute("data-cap") || "");
+      if (count) count.textContent = (i + 1) + " / " + thumbs.length;
+      thumbs.forEach(function (b, j) {
+        b.classList.toggle("is-active", j === i);
+        b.setAttribute("aria-pressed", j === i ? "true" : "false");
+      });
+    }
+
+    thumbs.forEach(function (t, i) {
+      t.addEventListener("click", function () { show(i); });
+    });
+    if (prev) prev.addEventListener("click", function () { show(index - 1); });
+    if (next) next.addEventListener("click", function () { show(index + 1); });
+    gal.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(index - 1);
+      if (e.key === "ArrowRight") show(index + 1);
+    });
+    show(0);
+  });
+
   /* ---------- Configurator ---------- */
 
   var cfg = document.getElementById("configure");

@@ -12,5 +12,6 @@ All prices, energy values, and schedules are design targets, not quotes or measu
 - `styles.css`, `config.css`: styles
 - `app.js`: configurator logic
 - `*.jpg`: concept renders
+- `gal/`: interior and outdoor gallery renders, five photos per design
 
 Static site. No build step. Open `index.html` or serve the folder.

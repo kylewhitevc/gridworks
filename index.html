@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
   <link rel="stylesheet" href="config.css?v=5" />
 </head>
 <body>
@@ -93,7 +93,7 @@
             <p class="eyebrow">Eight designs</p>
             <h2>Eight places.<br />Eight landmark homes.</h2>
           </div>
-          <p class="lede">Each design is a complete house, not a shell. Every one arrives with its kitchen, baths, built-in furniture, lighting, solar, a battery, and a smart home manager. Open a design for the full specification.</p>
+          <p class="lede">Each design is a complete house, not a shell. Every one arrives with its kitchen, baths, built-in furniture, lighting, solar, a battery, and a smart home manager. Open a design for photos of every room and the full specification.</p>
         </div>
 
         <div class="house-cards reveal">
@@ -518,10 +518,37 @@
           <p class="design__insp">In the spirit of Peter Zumthor's stone rooms and John Lautner's sculpted concrete roofs.</p>
         </div>
 
-        <figure class="design__figure reveal">
-          <img src="ridge.jpg" alt="Ridge 1850 at dusk: a single-story mountain house with a stone plinth, dark timber walls, a deep concrete roof overhang, and a wall of glass lit from inside, with snowy peaks behind" loading="lazy" />
-          <figcaption>Ridge 1850 / concept render</figcaption>
-        </figure>
+        <div class="gal reveal" data-gal data-name="Ridge 1850" role="region" aria-label="Ridge 1850 photos">
+          <div class="gal__stage">
+            <img class="gal__main" src="ridge.jpg" alt="Ridge 1850 at dusk: a low stone and charred timber house with a deep concrete roof and a glowing wall of glass in the snowy mountains" loading="lazy" />
+            <p class="gal__cap">Ridge 1850 / Exterior</p>
+            <span class="gal__count" aria-hidden="true">1 / 5</span>
+            <button class="gal__nav gal__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+            <button class="gal__nav gal__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+          </div>
+          <div class="gal__thumbs" role="group" aria-label="Choose a Ridge 1850 photo">
+            <button class="gal__thumb is-active" type="button" data-src="ridge.jpg" data-alt="Ridge 1850 at dusk: a low stone and charred timber house with a deep concrete roof and a glowing wall of glass in the snowy mountains" data-cap="Exterior" aria-pressed="true">
+              <img src="ridge.jpg" alt="" loading="lazy" />
+              <span>Exterior</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/ridge-living.jpg" data-alt="Great room inside Ridge 1850: a stone hearth, built-in shelves, a low sofa, and a tall glass wall facing snowy mountain peaks at dusk" data-cap="Great room" aria-pressed="false">
+              <img src="gal/ridge-living.jpg" alt="" loading="lazy" />
+              <span>Great room</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/ridge-kitchen.jpg" data-alt="Kitchen inside Ridge 1850: charred timber cabinets, a dark stone island, black pendant lights, and a glass wall to the snowy mountains" data-cap="Kitchen" aria-pressed="false">
+              <img src="gal/ridge-kitchen.jpg" alt="" loading="lazy" />
+              <span>Kitchen</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/ridge-bedroom.jpg" data-alt="Primary bedroom inside Ridge 1850: warm timber walls, a low platform bed, and a tall window to snowy peaks at dawn" data-cap="Primary bedroom" aria-pressed="false">
+              <img src="gal/ridge-bedroom.jpg" alt="" loading="lazy" />
+              <span>Primary bedroom</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/ridge-outdoor.jpg" data-alt="Covered stone terrace at Ridge 1850 at dusk: a small fire, outdoor seats, glowing glass walls, and snowy peaks behind the house" data-cap="Terrace" aria-pressed="false">
+              <img src="gal/ridge-outdoor.jpg" alt="" loading="lazy" />
+              <span>Terrace</span>
+            </button>
+          </div>
+        </div>
 
         <div class="stat-row reveal">
           <div class="stat"><b>1,850</b><span>Sq ft conditioned</span></div>
@@ -662,10 +689,37 @@
           <p class="design__insp">In the spirit of Mies van der Rohe's steel and glass pavilions and Tadao Ando's quiet concrete.</p>
         </div>
 
-        <figure class="design__figure reveal">
-          <img src="river.jpg" alt="River 1500, a long single-story steel and glass pavilion raised on thin piers at the edge of a misty lake, with warm light inside and a still reflection" loading="lazy" />
-          <figcaption>River 1500 / concept render</figcaption>
-        </figure>
+        <div class="gal reveal" data-gal data-name="River 1500" role="region" aria-label="River 1500 photos">
+          <div class="gal__stage">
+            <img class="gal__main" src="river.jpg" alt="River 1500, a slender steel and glass pavilion raised on piers above a misty lake" loading="lazy" />
+            <p class="gal__cap">River 1500 / Exterior</p>
+            <span class="gal__count" aria-hidden="true">1 / 5</span>
+            <button class="gal__nav gal__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+            <button class="gal__nav gal__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+          </div>
+          <div class="gal__thumbs" role="group" aria-label="Choose a River 1500 photo">
+            <button class="gal__thumb is-active" type="button" data-src="river.jpg" data-alt="River 1500, a slender steel and glass pavilion raised on piers above a misty lake" data-cap="Exterior" aria-pressed="true">
+              <img src="river.jpg" alt="" loading="lazy" />
+              <span>Exterior</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/river-living.jpg" data-alt="Living room inside River 1500: open steel columns, a long glass wall onto a misty lake, warm timber ceiling, a low sofa, and built-in shelves" data-cap="Living room" aria-pressed="false">
+              <img src="gal/river-living.jpg" alt="" loading="lazy" />
+              <span>Living room</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/river-kitchen.jpg" data-alt="Kitchen inside River 1500: timber cabinets, a stone island with stools, and a wide window over the misty lake" data-cap="Kitchen" aria-pressed="false">
+              <img src="gal/river-kitchen.jpg" alt="" loading="lazy" />
+              <span>Kitchen</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/river-bedroom.jpg" data-alt="Guest suite inside River 1500: a timber wall, a low bed, and glass walls facing the lake and trees in morning mist" data-cap="Guest suite" aria-pressed="false">
+              <img src="gal/river-bedroom.jpg" alt="" loading="lazy" />
+              <span>Guest suite</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/river-outdoor.jpg" data-alt="Water deck at River 1500 at dusk: two loungers on a pier deck over still water, with the glass pavilion glowing behind" data-cap="Water deck" aria-pressed="false">
+              <img src="gal/river-outdoor.jpg" alt="" loading="lazy" />
+              <span>Water deck</span>
+            </button>
+          </div>
+        </div>
 
         <div class="stat-row reveal">
           <div class="stat"><b>1,500</b><span>Sq ft conditioned</span></div>
@@ -807,10 +861,37 @@
           <p class="design__insp">In the spirit of Richard Neutra's light steel houses and Kengo Kuma's timber screens.</p>
         </div>
 
-        <figure class="design__figure reveal">
-          <img src="tide.jpg" alt="Tide 1350, a single-story coastal house lifted on a pale concrete base above a sand dune, with timber slat screens, a deep roof overhang, glass walls facing the ocean, and dune grass in front" loading="lazy" />
-          <figcaption>Tide 1350 / concept render</figcaption>
-        </figure>
+        <div class="gal reveal" data-gal data-name="Tide 1350" role="region" aria-label="Tide 1350 photos">
+          <div class="gal__stage">
+            <img class="gal__main" src="tide.jpg" alt="Tide 1350, a coastal house lifted on a concrete base with timber screens and glass walls above a dune" loading="lazy" />
+            <p class="gal__cap">Tide 1350 / Exterior</p>
+            <span class="gal__count" aria-hidden="true">1 / 5</span>
+            <button class="gal__nav gal__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+            <button class="gal__nav gal__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+          </div>
+          <div class="gal__thumbs" role="group" aria-label="Choose a Tide 1350 photo">
+            <button class="gal__thumb is-active" type="button" data-src="tide.jpg" data-alt="Tide 1350, a coastal house lifted on a concrete base with timber screens and glass walls above a dune" data-cap="Exterior" aria-pressed="true">
+              <img src="tide.jpg" alt="" loading="lazy" />
+              <span>Exterior</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/tide-living.jpg" data-alt="Living room inside Tide 1350: vertical timber slat screens, sunlight stripes on a pale wood floor, a light sofa, built-in shelves, and the ocean beyond" data-cap="Living room" aria-pressed="false">
+              <img src="gal/tide-living.jpg" alt="" loading="lazy" />
+              <span>Living room</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/tide-kitchen.jpg" data-alt="Kitchen inside Tide 1350: pale timber cabinets, a white stone island, a wide window with dune grass and the ocean beyond" data-cap="Kitchen" aria-pressed="false">
+              <img src="gal/tide-kitchen.jpg" alt="" loading="lazy" />
+              <span>Kitchen</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/tide-bedroom.jpg" data-alt="Primary bedroom inside Tide 1350: a timber slat headboard wall, a low white bed, and a glass door to a small balcony over the sea" data-cap="Primary bedroom" aria-pressed="false">
+              <img src="gal/tide-bedroom.jpg" alt="" loading="lazy" />
+              <span>Primary bedroom</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/tide-outdoor.jpg" data-alt="Timber slat screened deck at Tide 1350 at golden hour: two loungers, dune grass, and the ocean horizon" data-cap="Ocean deck" aria-pressed="false">
+              <img src="gal/tide-outdoor.jpg" alt="" loading="lazy" />
+              <span>Ocean deck</span>
+            </button>
+          </div>
+        </div>
 
         <div class="stat-row reveal">
           <div class="stat"><b>1,350</b><span>Sq ft conditioned</span></div>
@@ -951,10 +1032,37 @@
           <p class="design__insp">Grown from the Usonian idea: a low roof, warm brick and wood, and rooms that open to a private garden.</p>
         </div>
 
-        <figure class="design__figure reveal">
-          <img src="usonian.jpg" alt="Usonian 5000 at golden hour: a long low brick and cedar house with a circular central courtyard, a deep overhanging roof, and a glass wall opening to a garden" loading="lazy" />
-          <figcaption>Usonian 5000 / concept render</figcaption>
-        </figure>
+        <div class="gal reveal" data-gal data-name="Usonian 5000" role="region" aria-label="Usonian 5000 photos">
+          <div class="gal__stage">
+            <img class="gal__main" src="usonian.jpg" alt="Usonian 5000, a long low brick and cedar house with a circular central courtyard and a wall of glass opening to a private garden at golden hour" loading="lazy" />
+            <p class="gal__cap">Usonian 5000 / Exterior</p>
+            <span class="gal__count" aria-hidden="true">1 / 5</span>
+            <button class="gal__nav gal__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+            <button class="gal__nav gal__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+          </div>
+          <div class="gal__thumbs" role="group" aria-label="Choose a Usonian 5000 photo">
+            <button class="gal__thumb is-active" type="button" data-src="usonian.jpg" data-alt="Usonian 5000, a long low brick and cedar house with a circular central courtyard and a wall of glass opening to a private garden at golden hour" data-cap="Exterior" aria-pressed="true">
+              <img src="usonian.jpg" alt="" loading="lazy" />
+              <span>Exterior</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/usonian-living.jpg" data-alt="Living room inside Usonian 5000: a brick hearth, a warm cedar wall, a long low sofa, and glass garden doors open to the circular courtyard and its tree" data-cap="Living room" aria-pressed="false">
+              <img src="gal/usonian-living.jpg" alt="" loading="lazy" />
+              <span>Living room</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/usonian-kitchen.jpg" data-alt="Kitchen inside Usonian 5000: warm cedar cabinets, a brick accent wall, a stone island with stools, and a built-in garden window seat" data-cap="Kitchen" aria-pressed="false">
+              <img src="gal/usonian-kitchen.jpg" alt="" loading="lazy" />
+              <span>Kitchen</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/usonian-bedroom.jpg" data-alt="Primary suite inside Usonian 5000: a cedar wall, a low bed, and glass doors open to a walled garden with green trees" data-cap="Primary suite" aria-pressed="false">
+              <img src="gal/usonian-bedroom.jpg" alt="" loading="lazy" />
+              <span>Primary suite</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/usonian-outdoor.jpg" data-alt="Circular brick courtyard at Usonian 5000 at dusk: one tree in a round bed, warm light from the long glass walls, and the low zinc roof around it" data-cap="Courtyard" aria-pressed="false">
+              <img src="gal/usonian-outdoor.jpg" alt="" loading="lazy" />
+              <span>Courtyard</span>
+            </button>
+          </div>
+        </div>
 
         <div class="stat-row reveal">
           <div class="stat"><b>5,000</b><span>Sq ft conditioned</span></div>
@@ -1092,10 +1200,37 @@
           <p class="design__insp">In the spirit of desert courtyard houses and the thin shade roofs of the Southwest.</p>
         </div>
 
-        <figure class="design__figure reveal">
-          <img src="mesa.jpg" alt="Mesa 1650 at dusk: a low rammed-earth desert house under a thin floating shade roof, with deep porch columns, warm lit glass, and red rock mesas behind" loading="lazy" />
-          <figcaption>Mesa 1650 / concept render</figcaption>
-        </figure>
+        <div class="gal reveal" data-gal data-name="Mesa 1650" role="region" aria-label="Mesa 1650 photos">
+          <div class="gal__stage">
+            <img class="gal__main" src="mesa.jpg" alt="Mesa 1650, a low rammed-earth desert house under a thin floating shade roof at dusk with red rock mesas behind" loading="lazy" />
+            <p class="gal__cap">Mesa 1650 / Exterior</p>
+            <span class="gal__count" aria-hidden="true">1 / 5</span>
+            <button class="gal__nav gal__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+            <button class="gal__nav gal__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+          </div>
+          <div class="gal__thumbs" role="group" aria-label="Choose a Mesa 1650 photo">
+            <button class="gal__thumb is-active" type="button" data-src="mesa.jpg" data-alt="Mesa 1650, a low rammed-earth desert house under a thin floating shade roof at dusk with red rock mesas behind" data-cap="Exterior" aria-pressed="true">
+              <img src="mesa.jpg" alt="" loading="lazy" />
+              <span>Exterior</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/mesa-living.jpg" data-alt="Living room inside Mesa 1650: thick rammed-earth walls, a built-in sofa, a low table, and a wide window framing red rock mesas at golden hour" data-cap="Living room" aria-pressed="false">
+              <img src="gal/mesa-living.jpg" alt="" loading="lazy" />
+              <span>Living room</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/mesa-kitchen.jpg" data-alt="Kitchen inside Mesa 1650: earth plaster walls, dark wood cabinets, a stone island, and a wide window over the desert and mesas" data-cap="Kitchen" aria-pressed="false">
+              <img src="gal/mesa-kitchen.jpg" alt="" loading="lazy" />
+              <span>Kitchen</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/mesa-bedroom.jpg" data-alt="Primary bedroom inside Mesa 1650: a rammed-earth wall, a low platform bed, and a window to red rock mesas at dawn" data-cap="Primary bedroom" aria-pressed="false">
+              <img src="gal/mesa-bedroom.jpg" alt="" loading="lazy" />
+              <span>Primary bedroom</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/mesa-outdoor.jpg" data-alt="Shaded porch at Mesa 1650 at dusk: deep thin steel roof, a fire bowl, warm lit windows, and red rock mesas in the distance" data-cap="Shaded porch" aria-pressed="false">
+              <img src="gal/mesa-outdoor.jpg" alt="" loading="lazy" />
+              <span>Shaded porch</span>
+            </button>
+          </div>
+        </div>
 
         <div class="stat-row reveal">
           <div class="stat"><b>1,650</b><span>Sq ft conditioned</span></div>
@@ -1233,10 +1368,37 @@
           <p class="design__insp">In the spirit of dark timber cabins and light steel houses that sit quiet among trees.</p>
         </div>
 
-        <figure class="design__figure reveal">
-          <img src="grove.jpg" alt="Grove 1400 at blue hour: a dark charred-timber house raised on slim piers among tall pines, with a warm screened porch and a low metal roof" loading="lazy" />
-          <figcaption>Grove 1400 / concept render</figcaption>
-        </figure>
+        <div class="gal reveal" data-gal data-name="Grove 1400" role="region" aria-label="Grove 1400 photos">
+          <div class="gal__stage">
+            <img class="gal__main" src="grove.jpg" alt="Grove 1400, a dark timber house raised on slim piers among tall pines at blue hour with a warm screened porch" loading="lazy" />
+            <p class="gal__cap">Grove 1400 / Exterior</p>
+            <span class="gal__count" aria-hidden="true">1 / 5</span>
+            <button class="gal__nav gal__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+            <button class="gal__nav gal__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+          </div>
+          <div class="gal__thumbs" role="group" aria-label="Choose a Grove 1400 photo">
+            <button class="gal__thumb is-active" type="button" data-src="grove.jpg" data-alt="Grove 1400, a dark timber house raised on slim piers among tall pines at blue hour with a warm screened porch" data-cap="Exterior" aria-pressed="true">
+              <img src="grove.jpg" alt="" loading="lazy" />
+              <span>Exterior</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/grove-living.jpg" data-alt="Living room inside Grove 1400: a charred timber wall, a small wood stove, a grey sofa, and floor-to-ceiling glass facing tall pines" data-cap="Living room" aria-pressed="false">
+              <img src="gal/grove-living.jpg" alt="" loading="lazy" />
+              <span>Living room</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/grove-kitchen.jpg" data-alt="Kitchen inside Grove 1400: dark timber cabinets, black counters, a small island, and a big window into the misty pine forest" data-cap="Kitchen" aria-pressed="false">
+              <img src="gal/grove-kitchen.jpg" alt="" loading="lazy" />
+              <span>Kitchen</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/grove-bedroom.jpg" data-alt="Primary suite inside Grove 1400: dark timber walls, a low bed, and glass doors open to pines in morning fog" data-cap="Primary suite" aria-pressed="false">
+              <img src="gal/grove-bedroom.jpg" alt="" loading="lazy" />
+              <span>Primary suite</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/grove-outdoor.jpg" data-alt="Screened porch at Grove 1400 at blue hour: warm lamp light under the timber roof, pine trunks beside the porch, and the forest floor below" data-cap="Screened porch" aria-pressed="false">
+              <img src="gal/grove-outdoor.jpg" alt="" loading="lazy" />
+              <span>Screened porch</span>
+            </button>
+          </div>
+        </div>
 
         <div class="stat-row reveal">
           <div class="stat"><b>1,400</b><span>Sq ft conditioned</span></div>
@@ -1374,10 +1536,37 @@
           <p class="design__insp">In the spirit of working farmhouses and the barns of the Midwest.</p>
         </div>
 
-        <figure class="design__figure reveal">
-          <img src="orchard.jpg" alt="Orchard 2200 at golden hour: a modern farmhouse with a long gabled metal roof, white board-and-batten walls, a deep wraparound porch, and apple trees in rows" loading="lazy" />
-          <figcaption>Orchard 2200 / concept render</figcaption>
-        </figure>
+        <div class="gal reveal" data-gal data-name="Orchard 2200" role="region" aria-label="Orchard 2200 photos">
+          <div class="gal__stage">
+            <img class="gal__main" src="orchard.jpg" alt="Orchard 2200, a modern farmhouse with a long gabled metal roof, white board-and-batten walls, and a wraparound porch beside apple trees at golden hour" loading="lazy" />
+            <p class="gal__cap">Orchard 2200 / Exterior</p>
+            <span class="gal__count" aria-hidden="true">1 / 5</span>
+            <button class="gal__nav gal__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+            <button class="gal__nav gal__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+          </div>
+          <div class="gal__thumbs" role="group" aria-label="Choose a Orchard 2200 photo">
+            <button class="gal__thumb is-active" type="button" data-src="orchard.jpg" data-alt="Orchard 2200, a modern farmhouse with a long gabled metal roof, white board-and-batten walls, and a wraparound porch beside apple trees at golden hour" data-cap="Exterior" aria-pressed="true">
+              <img src="orchard.jpg" alt="" loading="lazy" />
+              <span>Exterior</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/orchard-living.jpg" data-alt="Living room inside Orchard 2200: a stone hearth, warm timber beams, a big sofa, and tall windows over the porch and apple orchard" data-cap="Living room" aria-pressed="false">
+              <img src="gal/orchard-living.jpg" alt="" loading="lazy" />
+              <span>Living room</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/orchard-kitchen.jpg" data-alt="Kitchen inside Orchard 2200: sage green cabinets, a stone counter, a farmhouse sink under a window with an orchard view, and a long timber table" data-cap="Kitchen" aria-pressed="false">
+              <img src="gal/orchard-kitchen.jpg" alt="" loading="lazy" />
+              <span>Kitchen</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/orchard-bedroom.jpg" data-alt="Primary bedroom inside Orchard 2200: white board walls, a timber ceiling, a low bed, and a window over the apple orchard at dawn" data-cap="Primary bedroom" aria-pressed="false">
+              <img src="gal/orchard-bedroom.jpg" alt="" loading="lazy" />
+              <span>Primary bedroom</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/orchard-outdoor.jpg" data-alt="Wraparound porch at Orchard 2200 at golden hour: timber posts, a stone base, porch chairs, apple trees, and the long gabled metal roof overhead" data-cap="Wraparound porch" aria-pressed="false">
+              <img src="gal/orchard-outdoor.jpg" alt="" loading="lazy" />
+              <span>Wraparound porch</span>
+            </button>
+          </div>
+        </div>
 
         <div class="stat-row reveal">
           <div class="stat"><b>2,200</b><span>Sq ft conditioned</span></div>
@@ -1514,10 +1703,37 @@
           <p class="design__insp">In the spirit of narrow row houses and light steel infill.</p>
         </div>
 
-        <figure class="design__figure reveal">
-          <img src="loft.jpg" alt="Loft 1900 at dusk: a narrow two-story city house in dark brick and black steel with tall lit windows and a rooftop deck with planters" loading="lazy" />
-          <figcaption>Loft 1900 / concept render</figcaption>
-        </figure>
+        <div class="gal reveal" data-gal data-name="Loft 1900" role="region" aria-label="Loft 1900 photos">
+          <div class="gal__stage">
+            <img class="gal__main" src="loft.jpg" alt="Loft 1900, a narrow two-story city house in dark brick and black steel with tall lit windows and a rooftop deck at dusk" loading="lazy" />
+            <p class="gal__cap">Loft 1900 / Exterior</p>
+            <span class="gal__count" aria-hidden="true">1 / 5</span>
+            <button class="gal__nav gal__nav--prev" type="button" aria-label="Previous photo">&#8249;</button>
+            <button class="gal__nav gal__nav--next" type="button" aria-label="Next photo">&#8250;</button>
+          </div>
+          <div class="gal__thumbs" role="group" aria-label="Choose a Loft 1900 photo">
+            <button class="gal__thumb is-active" type="button" data-src="loft.jpg" data-alt="Loft 1900, a narrow two-story city house in dark brick and black steel with tall lit windows and a rooftop deck at dusk" data-cap="Exterior" aria-pressed="true">
+              <img src="loft.jpg" alt="" loading="lazy" />
+              <span>Exterior</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/loft-living.jpg" data-alt="Living and dining room inside Loft 1900: tall steel-framed windows, a brick wall, timber floors, a dark sofa, and a steel stair to the upper floor" data-cap="Living and dining" aria-pressed="false">
+              <img src="gal/loft-living.jpg" alt="" loading="lazy" />
+              <span>Living and dining</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/loft-kitchen.jpg" data-alt="Kitchen inside Loft 1900: dark cabinets, brick walls, a stone island with stools, and a steel-framed window with a city view" data-cap="Kitchen" aria-pressed="false">
+              <img src="gal/loft-kitchen.jpg" alt="" loading="lazy" />
+              <span>Kitchen</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/loft-bedroom.jpg" data-alt="Primary bedroom inside Loft 1900: an exposed brick wall, tall black steel windows, a low bed, and the city skyline at dusk" data-cap="Primary bedroom" aria-pressed="false">
+              <img src="gal/loft-bedroom.jpg" alt="" loading="lazy" />
+              <span>Primary bedroom</span>
+            </button>
+            <button class="gal__thumb" type="button" data-src="gal/loft-outdoor.jpg" data-alt="Rooftop deck at Loft 1900 at dusk: glass rails, planters, string lights, low loungers, and the glowing city skyline behind" data-cap="Roof deck" aria-pressed="false">
+              <img src="gal/loft-outdoor.jpg" alt="" loading="lazy" />
+              <span>Roof deck</span>
+            </button>
+          </div>
+        </div>
 
         <div class="stat-row reveal">
           <div class="stat"><b>1,900</b><span>Sq ft conditioned</span></div>
@@ -1801,6 +2017,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
