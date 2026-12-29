@@ -1,0 +1,40 @@
+# GRIDWORKS
+
+> GRIDWORKS builds luxury houses in a factory with robots. It offers eight landmark house designs. Each design is a complete house with a kitchen, baths, built-in furniture, lighting, solar, a battery, and a home manager. A small crew sets the finished house on your land in days.
+
+Source: https://kylewhitevc.github.io/gridworks/
+
+## Key facts
+
+- Price target: $295,000 to $795,000 all-in, land not included.
+- Cost per sq ft target: $159 to $226 all-in.
+- Size range: 1,350 to 5,000 sq ft, expandable in 400 sq ft modules.
+- Site time target: 4 to 8 days from slab to weather-tight.
+- Schedule target: 6 to 16 weeks from permit to keys.
+- Standard in every house: solar, a battery, a smart panel, and a home manager.
+- Add-ons: rooms, modules, a guest house (Casita 700), a second home, finish packages, Power Pod, Compute Pod, geothermal loop, and outdoor options.
+- Land: own a lot and GRIDWORKS scans it first. No land yet? A land partner finds and screens a lot. Land match is included in the site scan and does not include the price of land.
+
+All prices, energy values, and schedules are design targets from the pilot engineering model. They are not quotes or certified results. A pilot unit costs more. Final pricing follows a free site scan and a written scope. All images are concept renders, not photos of built homes.
+
+## Designs
+
+| Design | Place | Size | Beds / baths | All-in target | Site days | Permit to keys |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ridge 1850 | Mountain | 1,850 sq ft | 3 / 2.5 | $391,000 | 6 | 9 weeks |
+| River 1500 | Lake and river | 1,500 sq ft | 2 / 2 | $322,000 | 5 | 7 weeks |
+| Tide 1350 | Ocean | 1,350 sq ft | 2 / 2 | $305,000 | 4 | 6 weeks |
+| Usonian 5000 | Town edge | 5,000 sq ft | 4 / 3.5 | $795,000 | 8 | 16 weeks |
+| Mesa 1650 | Desert | 1,650 sq ft | 3 / 2 | $330,000 | 5 | 8 weeks |
+| Grove 1400 | Woods | 1,400 sq ft | 2 / 2 | $295,000 | 4 | 6 weeks |
+| Orchard 2200 | Farm | 2,200 sq ft | 3 / 2.5 | $420,000 | 6 | 10 weeks |
+| Loft 1900 | City | 1,900 sq ft | 3 / 2.5 | $365,000 | 5 | 9 weeks |
+
+## Page sections
+
+- Designs: https://kylewhitevc.github.io/gridworks/#houses
+- Compare all eight designs: https://kylewhitevc.github.io/gridworks/#compare
+- Plan configurator with live target estimate: https://kylewhitevc.github.io/gridworks/#configure
+- How the robots build: https://kylewhitevc.github.io/gridworks/#build
+- Solar, battery, home manager, Power Pod, and Compute Pod: https://kylewhitevc.github.io/gridworks/#smart
+- Questions and answers: https://kylewhitevc.github.io/gridworks/#faq
